@@ -1,0 +1,121 @@
+PROPOSTA DE MODELAGEM 
+
+1. TABELA: LIVROS
+Responsável por armazenar o catálogo de livros.
+
+Campos:
+- id
+  Tipo: INT
+  Restrição: PRIMARY KEY, AUTO_INCREMENT
+
+- titulo
+  Tipo: VARCHAR
+  Descrição: Título do livro
+
+- isbn
+  Tipo: VARCHAR
+  Restrição: UNIQUE
+
+- status
+  Tipo: ENUM('disponivel', 'emprestado')
+  Descrição: Situação atual do livro
+
+
+2. TABELA: USUARIOS
+
+Campos:
+- id
+  Tipo: INT
+  Restrição: PRIMARY KEY, AUTO_INCREMENT
+
+- nome
+  Tipo: VARCHAR
+  Descrição: Nome do usuário
+
+- email
+  Tipo: VARCHAR
+  Restrição: UNIQUE
+
+
+3. TABELA: EMPRESTIMOS
+
+Campos:
+- id
+  Tipo: INT
+  Restrição: PRIMARY KEY, AUTO_INCREMENT
+
+- id_livro
+  Tipo: INT
+  Restrição: FOREIGN KEY -> livros.id
+
+- id_usuario
+  Tipo: INT
+  Restrição: FOREIGN KEY -> usuarios.id
+
+- data_emprestimo
+  Tipo: DATETIME
+  Descrição: Data e hora do empréstimo
+
+- data_devolucao
+  Tipo: DATETIME
+  Descrição: Data e hora da devolução
+
+
+4. RELACIONAMENTOS
+- Um usuário pode realizar vários empréstimos.
+
+- Um livro pode ser emprestado várias vezes ao longo do tempo.
+
+- A tabela emprestimos é responsável pela relação entre:
+  usuarios <-> livros
+
+
+
+===============================================================================================
+
+MODELAGEM
+
+TABELA: livros
+Armazena o catálogo de livros.
+
++----------+-----------------------------------+----------------------------------+
+| Campo    | Tipo                              | Restrição / Descrição            |
++----------+-----------------------------------+----------------------------------+
+| id       | INT                               | PK, AUTO_INCREMENT               |
+| titulo   | VARCHAR                           | Título do livro                  |
+| isbn     | VARCHAR                           | UNIQUE                           |
+| status   | ENUM('disponivel','emprestado')  | Status atual do livro             |
++----------+-----------------------------------+----------------------------------+
+
+
+TABELA: usuarios
+Armazena os leitores do sistema.
+
++----------+-------------+----------------------------------+
+| Campo    | Tipo        | Restrição / Descrição            |
++----------+-------------+----------------------------------+
+| id       | INT         | PK, AUTO_INCREMENT               |
+| nome     | VARCHAR     | Nome do usuário                  |
+| email    | VARCHAR     | UNIQUE                           |
++----------+-------------+----------------------------------+
+
+
+TABELA: emprestimos
+Responsável pelo controle de empréstimos.
+
++-------------------+-------------+----------------------------------+
+| Campo             | Tipo        | Restrição / Descrição            |
++-------------------+-------------+----------------------------------+
+| id                | INT         | PK, AUTO_INCREMENT               |
+| id_livro          | INT         | FK -> livros.id                  |
+| id_usuario        | INT         | FK -> usuarios.id                |
+| data_emprestimo   | DATETIME    | Data do empréstimo               |
+| data_devolucao    | DATETIME    | Data da devolução                |
++-------------------+-------------+----------------------------------+
+
+
+RELACIONAMENTOS
+
+- Um usuário pode realizar vários empréstimos.
+- Um livro pode estar associado a vários empréstimos ao longo do tempo.
+- A tabela emprestimos faz a ligação entre usuarios e livros.
